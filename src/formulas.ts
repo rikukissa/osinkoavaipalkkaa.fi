@@ -55,11 +55,12 @@ export function getCapitalGainsTaxEuroAmount(dividents: number) {
 }
 
 /*
- * Yhteisövero
+ * Yhteisövero, 18 % verovuodesta 2027 alkaen (HE 151/2026)
  */
+const CORPORATE_TAX = 0.18
 
 export function getCorporateTax(companyProfit: number) {
-  return Math.max(0, companyProfit * 0.2)
+  return Math.max(0, companyProfit * CORPORATE_TAX)
 }
 
 /*
@@ -67,7 +68,7 @@ export function getCorporateTax(companyProfit: number) {
  */
 
 export function companyTaxesFromDividents(dividents: number) {
-  return getCorporateTax(dividents / 0.8)
+  return getCorporateTax(dividents / (1 - CORPORATE_TAX))
 }
 
 /*

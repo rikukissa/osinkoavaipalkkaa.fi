@@ -131,7 +131,7 @@ const IndexPage = () => {
   }, [draftState])
 
   const scenarios = disabled
-    ? getScenarios(30_000, 100_000)
+    ? getScenarios(30000, 100000)
     : getScenarios(state.companyProfitEstimate, state.companyNetWorth)
 
   const [cheapest] = scenarios
