@@ -3,7 +3,10 @@ export interface ITaxBracket {
   percentage: number
 }
 
-// Vuoden 2027 veroprosentit, generoitu: node calculate-tax-brackets.js
+// Generoitu: node calculate-tax-brackets.js
+export const TAX_YEAR = 2027
+export const TAX_DATA_UPDATED = "31.12.2026"
+
 export const INCOME_TAX: ITaxBracket[] = [
   { income: 0, percentage: 0.0 },
   { income: 1000, percentage: 0.0 },

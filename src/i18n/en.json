@@ -2,6 +2,7 @@
   "title": "Dividend or salary?",
   "subtitle": "And how much?",
   "description": "<strong>Osinkoa vai palkkaa</strong> helps you to find the optimal amount of salary and divident in relation to the amount of taxes payable. The service is intended mainly for freelancers and sole proprietors with their own limited company (Oy) in Finland.",
+  "dataUpdated": "Calculations use the {{year}} Finnish tax figures. Data updated {{date}}.",
   "start": "Start by entering basic information",
   "startHelp": "Fill the 3 following fields. We calculate all possible scenarios based on this information.",
   "inputsNetFunds": "Company's net assets at the beginning of fiscal year",

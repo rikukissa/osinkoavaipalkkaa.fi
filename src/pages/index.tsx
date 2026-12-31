@@ -19,6 +19,7 @@ import { Heatmap } from "../components/Heatmap/Heatmap"
 import SEO from "../components/seo"
 import en from "../i18n/en.json"
 import fi from "../i18n/fi.json"
+import { TAX_DATA_UPDATED, TAX_YEAR } from "../income-tax"
 import { getStateFromQueryParams, setQueryParams } from "../query-params"
 import { getIdealScenario, getScenarios } from "../scenarios"
 import { initialState, State } from "../state"
@@ -161,6 +162,11 @@ const IndexPage = () => {
           <h2>{t("subtitle")}</h2>
           <p>
             <Trans i18nKey="description" />
+          </p>
+          <p>
+            <small>
+              {t("dataUpdated", { year: TAX_YEAR, date: TAX_DATA_UPDATED })}
+            </small>
           </p>
         </div>
         <div className="language-select">

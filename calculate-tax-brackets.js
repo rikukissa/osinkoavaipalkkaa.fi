@@ -14,6 +14,8 @@
 const fs = require("fs")
 const path = require("path")
 
+const TAX_YEAR = 2027
+
 const STATE_TAX_SCALE = [
   [0, 0.1264],
   [22700, 0.19],
@@ -76,6 +78,10 @@ if (require.main === module) {
     (income) =>
       `  { income: ${income}, percentage: ${percentage(income).toFixed(1)} },`
   )
+  const now = new Date()
+  const updated = [now.getDate(), now.getMonth() + 1, now.getFullYear()].join(
+    "."
+  )
   fs.writeFileSync(
     path.join(__dirname, "src/income-tax.ts"),
     `export interface ITaxBracket {
@@ -83,7 +89,10 @@ if (require.main === module) {
   percentage: number
 }
 
-// Vuoden 2027 veroprosentit, generoitu: node calculate-tax-brackets.js
+// Generoitu: node calculate-tax-brackets.js
+export const TAX_YEAR = ${TAX_YEAR}
+export const TAX_DATA_UPDATED = "${updated}"
+
 export const INCOME_TAX: ITaxBracket[] = [
 ${rows.join("\n")}
 ]

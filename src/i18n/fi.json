@@ -2,6 +2,7 @@
   "title": "Osinkoa vai palkkaa?",
   "subtitle": "Ja kuinka paljon?",
   "description": "Kannattaako yrityksestä nostaa palkkaa vai osinkoa ja minkä verran? <strong>Osinkoa vai palkkaa</strong> auttaa sinua löytämään oikean määrän palkkaa ja osinkoa suhteessa maksettavien verojen määrään. Palvelu on tarkoitettu pääasiassa oman osakeyhtiön omistaville freelancereille ja yksityisyrittäjille.",
+  "dataUpdated": "Laskennassa käytetään vuoden {{year}} verotietoja. Aineisto päivitetty {{date}}.",
   "start": "Aloita syöttämällä perustiedot",
   "startHelp": "Täytä seuraavat 3 kenttää. Näiden tietojen perusteella muodostamme laskemme kaikki mahdolliset skenaariot.",
   "inputsNetFunds": "Yrityksen nettovarallisuus tilikauden alussa",
