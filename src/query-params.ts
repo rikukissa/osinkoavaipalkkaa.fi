@@ -1,5 +1,4 @@
-import { isValidState } from "./pages/index"
-import { State } from "./state"
+import { isValidState, State } from "./state"
 
 const KEY_MAPPING = {
   livingExpenses: "l",

@@ -22,7 +22,7 @@ import fi from "../i18n/fi.json"
 import { TAX_DATA_UPDATED, TAX_YEAR } from "../income-tax"
 import { getStateFromQueryParams, setQueryParams } from "../query-params"
 import { getIdealScenario, getScenarios } from "../scenarios"
-import { initialState, State } from "../state"
+import { initialState, isValidState, State } from "../state"
 import { sendEvent } from "../tags"
 
 i18Next
@@ -68,22 +68,6 @@ const stateToDraftState = (state: State) => ({
   ...mapValues(state, (val) => (val === 0 ? "" : val.toString())),
 })
 
-export function isValidState(state: Partial<State>): state is State {
-  if (
-    !(
-      typeof state.companyNetWorth === "number" &&
-      typeof state.companyProfitEstimate === "number" &&
-      typeof state.livingExpenses === "number"
-    )
-  ) {
-    return false
-  }
-  const enoughAssetsToGenerateScenarios =
-    state.companyNetWorth + state.companyProfitEstimate + state.livingExpenses >
-    2000
-  return enoughAssetsToGenerateScenarios
-}
-
 const IndexPage = () => {
   const [storedState, setStoredState] = useLocalStorage(
     "configuration",
@@ -96,7 +80,9 @@ const IndexPage = () => {
   const [draftState, setDraftState] = useState(initialDraftState)
 
   useEffect(() => {
-    const startingState = getStateFromQueryParams() || storedState
+    const startingState =
+      getStateFromQueryParams() ||
+      (storedState && isValidState(storedState) ? storedState : initialState)
     setState(startingState)
     setDraftState(stateToDraftState(startingState))
   }, [])
